@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<div class="page-heading"><div><p class="eyebrow">OPERATIONS</p><h2>{{ title }}</h2></div>{% if export_type %}<a class="button secondary" href="{{ url_for('export_csv', kind=export_type) }}">⇩ Export CSV</a>{% endif %}</div>
+{% if fields %}<div class="card"><div class="table-head"><h2>New entry</h2></div>
+<form method="post" class="grid">{% for f in fields %}<label>{{ f.label }}
+{% if f.type == 'select' %}<select name="{{ f.name }}" {% if f.required %}required{% endif %}>{% if not f.required %}<option value=""></option>{% endif %}{% for v, l in f.options %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select>
+{% else %}<input name="{{ f.name }}" type="{{ f.type }}" {% if f.type == 'number' %}step="any" min="0" value="0"{% endif %}
+{% if f.type == 'date' %}value="{{ today }}"{% endif %} {% if f.list %}list="{{ f.list }}"{% endif %} {% if f.required %}required{% endif %}>{% endif %}</label>{% endfor %}
+<input type="hidden" name="csrf_token" value="{{ csrf_value }}">
+<button class="primary">{{ button }}</button></form>{% if hint %}<p class="muted">{{ hint }}</p>{% endif %}
+<datalist id="names">{% for n in datalist %}<option value="{{ n }}">{% endfor %}</datalist></div>
+{% else %}<h2>{{ title }}</h2>{% endif %}
+{% include "_tables.html" %}{% if hint and not fields %}<p class="muted">{{ hint }}</p>{% endif %}{% endblock %}

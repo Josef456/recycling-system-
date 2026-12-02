@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}
+<div class="cards">{% for l, v in cards %}<div class="card kpi"><span>{{ l }}</span><b>{{ v }}</b></div>{% endfor %}</div>
+{% include "_tables.html" %}{% endblock %}

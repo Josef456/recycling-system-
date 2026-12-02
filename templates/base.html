@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16784a">
+<title>{{ title or 'Recycling Inventory' }} · Recycling Inventory</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+{% if authenticated %}<div class="app-shell"><header class="app-header">
+<div class="brand"><button class="mobile-menu" type="button" aria-label="Toggle menu" data-sidebar-toggle>☰</button><div class="brand-mark">♻</div><div><h1>Recycling Inventory</h1><small>Operations workspace</small></div></div>
+<span class="muted">{{ today }}</span></header>
+<div class="layout"><aside class="sidebar"><nav>{% set icons={'dashboard':'⌂','intake':'⇩','sorting':'⇄','sales':'⇧','losses':'−','payments':'$','profit':'↗','materials':'▦'} %}
+{% for ep, label in tabs %}<a href="{{ url_for(ep) }}" class="nav-link {{ 'on' if request.endpoint == ep }}"><span class="nav-icon">{{ icons[ep] }}</span>{{ label }}</a>{% endfor %}</nav>
+<div class="sidebar-foot"><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_value }}"><button type="submit">Sign out</button></form></div></aside>
+<main class="workspace">{% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}{% block body %}{% endblock %}</main></div></div>
+{% else %}{% block unauthenticated %}{% endblock %}{% endif %}
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body></html>

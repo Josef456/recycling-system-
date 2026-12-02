@@ -1,0 +1,4 @@
+{% for title, headers, rows in tables %}<div class="card">{% if title %}<h2>{{ title }}</h2>{% endif %}
+<div class="scroll"><table><tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}</tr>
+{% for r in rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>
+{% else %}<tr><td colspan="{{ headers|length }}" class="muted">Nothing recorded yet.</td></tr>{% endfor %}</table></div></div>{% endfor %}

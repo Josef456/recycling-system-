@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#16784a"><title>Sign in · Recycling Inventory</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<main class="login-wrap"><section class="login-shell">
+<aside class="login-brand"><div class="brand-mark">♻</div><h1>Recycling<br>Inventory</h1><p>Simple, reliable stock and financial control for recycling operations.</p><div class="login-stat"><span>●</span><div><b>Operations ready</b><small>Stock · Intake · Sales · Profit</small></div></div></aside>
+<div class="login-form-wrap"><div class="login-card-head"><p class="eyebrow">{{ 'FIRST-TIME SETUP' if first_setup else 'SECURE ACCESS' }}</p><h2>{{ 'Create your administrator account' if first_setup else 'Welcome back' }}</h2><p class="muted">{{ 'Set up the primary account for this workspace.' if first_setup else 'Sign in to continue to your dashboard.' }}</p></div>
+{% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+<form method="post" class="login-form"><input type="hidden" name="csrf_token" value="{{ csrf_value }}">
+{% if first_setup %}<input type="hidden" name="action" value="create_admin">{% endif %}
+<label>Username<input name="username" autocomplete="username" value="{{ 'Admin' if first_setup else '' }}" required autofocus></label>
+<label>Password<div class="password-wrap"><input name="password" type="password" autocomplete="{{ 'new-password' if first_setup else 'current-password' }}" value="{{ 'admin' if first_setup else '' }}" required><button class="password-toggle" type="button" aria-label="Show password">Show</button></div></label>
+{% if first_setup %}<label>Confirm password<input name="confirm_password" type="password" autocomplete="new-password" value="admin" required></label>{% endif %}
+<button class="primary login-button">{{ 'Create administrator account' if first_setup else 'Sign in' }} <span>→</span></button>
+</form></div></section></main>
+<script src="{{ url_for('static', filename='app.js') }}" defer></script></body></html>
