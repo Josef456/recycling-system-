@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block body %}
+<div class="page-heading"><div><p class="eyebrow">CORRECTION</p><h2>Edit {{ kind }}</h2></div><a class="button secondary" href="{{ url_for('transactions') }}">Back to transactions</a></div>
+<div class="card"><form method="post" class="grid">
+<input type="hidden" name="csrf_token" value="{{ csrf_value }}">
+<label>Date<input type="date" name="date" value="{{ row.date }}" required></label>
+{% if kind == 'intake' or kind == 'sale' %}<label>{{ 'Supplier' if kind == 'intake' else 'Buyer' }}<input name="party" value="{{ row.party }}" required></label>{% endif %}
+{% if kind in ('intake','sale','loss') %}<label>Material<select name="material" required>{% for m in materials %}<option value="{{ m.id }}" {{ 'selected' if m.id == row.material_id }}>{{ m.name }}</option>{% endfor %}</select></label>{% endif %}
+{% if kind == 'intake' %}
+<label>Gross kg<input type="number" step="any" min="0" name="gross" value="{{ row.gross }}" required></label>
+<label>Tare + deductions kg (combined)<input type="number" step="any" min="0" name="tare" value="{{ row.gross-row.net }}" required></label>
+<label>Deduction kg<input type="number" step="any" min="0" name="deduct" value="0" required></label>
+<label>Price per kg<input type="number" step="any" min="0" name="price" value="{{ row.price }}" required></label>
+{% elif kind == 'sale' %}
+<label>Kg sold<input type="number" step="any" min="0" name="kg" value="{{ row.kg }}" required></label>
+<label>Price per kg<input type="number" step="any" min="0" name="price" value="{{ row.price }}" required></label>
+{% elif kind == 'loss' %}
+<label>Kg lost<input type="number" step="any" min="0" name="kg" value="{{ row.kg }}" required></label>
+<label>Reason<select name="reason" required>{% for reason in reasons %}<option {{ 'selected' if reason == row.reason }}>{{ reason }}</option>{% endfor %}<option {{ 'selected' if row.reason == 'Sorting loss' }}>Sorting loss</option></select></label>
+{% else %}
+<label>Party<input name="party" value="{{ row.party }}" required></label>
+<label>Type<select name="kind" required><option value="s" {{ 'selected' if row.kind == 's' }}>Payment to supplier</option><option value="b" {{ 'selected' if row.kind == 'b' }}>Receipt from buyer</option></select></label>
+<label>Amount<input type="number" step="any" min="0" name="amount" value="{{ row.amount }}" required></label>
+<label>Method<select name="method" required>{% for method in methods %}<option {{ 'selected' if method == row.method }}>{{ method }}</option>{% endfor %}</select></label>
+{% endif %}
+<button class="primary" type="submit">Save correction</button></form>
+<p class="muted">A correction is saved to the ledger. For inventory records, changes are blocked if later material movements exist.</p></div>
+{% endblock %}

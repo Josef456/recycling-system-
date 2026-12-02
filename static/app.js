@@ -34,7 +34,11 @@
   });
 
   document.querySelectorAll('form').forEach((form) => {
-    form.addEventListener('submit', () => {
+    form.addEventListener('submit', (event) => {
+      if (form.dataset.confirm && !window.confirm(form.dataset.confirm)) {
+        event.preventDefault();
+        return;
+      }
       const submit = form.querySelector('button[type="submit"], button.primary');
       if (submit && !submit.disabled) {
         submit.disabled = true;

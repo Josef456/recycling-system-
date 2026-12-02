@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<div class="page-heading"><div><p class="eyebrow">ACCOUNT</p><h2>Change password</h2></div></div>
+<div class="card"><form method="post" class="grid"><input type="hidden" name="csrf_token" value="{{ csrf_value }}">
+<label>Current password<input type="password" name="old_password" autocomplete="current-password" required></label>
+<label>New password<input type="password" name="new_password" minlength="8" autocomplete="new-password" required></label>
+<label>Confirm new password<input type="password" name="confirm_password" minlength="8" autocomplete="new-password" required></label>
+<button class="primary">Update password</button></form></div>
+{% endblock %}

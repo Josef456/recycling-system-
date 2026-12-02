@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<div class="page-heading"><div><p class="eyebrow">ACCOUNTS</p><h2>Party statements</h2></div></div>
+<div class="card"><form method="get" class="grid">
+<label>Supplier or buyer<select name="party"><option value="">Choose a party</option>{% for p in parties %}<option value="{{ p.id }}" {{ 'selected' if selected_party and selected_party.id == p.id }}>{{ 'Supplier' if p.kind == 's' else 'Buyer' }} · {{ p.name }}</option>{% endfor %}</select></label>
+<label>From<input type="date" name="start" value="{{ start }}"></label><label>Through<input type="date" name="end" value="{{ end }}"></label><button class="primary">View statement</button></form></div>
+{% if selected_party %}<div class="card"><div class="page-heading"><div><p class="eyebrow">{{ 'SUPPLIER' if selected_party.kind == 's' else 'BUYER' }}</p><h2>{{ selected_party.name }}</h2></div><button class="secondary" type="button" onclick="window.print()">Print statement</button></div>
+<p>Opening balance: <strong>{{ currency }} {{ opening }}</strong></p><div class="scroll"><table><thead><tr><th>Date</th><th>Description</th><th>Debit</th><th>Credit</th><th>Balance</th></tr></thead><tbody>
+{% for row in rows %}<tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>{% else %}<tr><td colspan="5" class="muted">No activity for the selected range.</td></tr>{% endfor %}
+</tbody></table></div><p class="statement-closing">Closing balance: <strong>{{ currency }} {{ closing }}</strong></p></div>{% endif %}
+{% endblock %}

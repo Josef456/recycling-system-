@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<div class="page-heading"><div><p class="eyebrow">LEDGER</p><h2>Transactions</h2></div></div>
+<div class="card"><div class="table-head"><h2>Recent activity</h2><input class="table-search" type="search" placeholder="Search transactions" data-table-search="#transactions-table"></div>
+<div class="scroll"><table id="transactions-table"><thead><tr><th>Date</th><th>Type</th><th>Party</th><th>Material / direction</th><th>Amount</th><th>Status</th><th>Documents</th><th>Actions</th></tr></thead><tbody>
+{% for tx in transactions %}<tr><td>{{ tx.date }}</td><td>{{ tx.label }}</td><td>{{ tx.party or '—' }}</td><td>{{ tx.material }}</td><td>{{ currency }} {{ tx.amount|fmt }}</td><td>{{ 'Voided' if tx.voided else 'Posted' }}</td>
+<td>{% if tx.kind in ('intake','sale','payment') and not tx.voided %}<a class="button secondary small-button" href="{{ url_for('transaction_document', kind=tx.kind, record_id=tx.id) }}" target="_blank">Print</a>{% else %}—{% endif %}</td>
+<td>{% if not tx.voided %}<a href="{{ url_for('transaction_edit', kind=tx.kind, record_id=tx.id) }}">Edit</a>
+<form class="inline-form" method="post" action="{{ url_for('transaction_void', kind=tx.kind, record_id=tx.id) }}" data-confirm="Void this transaction? This will reverse its balance/stock effect."><input type="hidden" name="csrf_token" value="{{ csrf_value }}"><button class="text-danger" type="submit">Void</button></form>{% else %}—{% endif %}</td></tr>
+{% else %}<tr><td colspan="8" class="muted">No transactions recorded yet.</td></tr>{% endfor %}
+</tbody></table></div><p class="muted">Corrections are restricted when later inventory activity would make weighted-average costing ambiguous. Correct later movements first.</p></div>
+{% endblock %}

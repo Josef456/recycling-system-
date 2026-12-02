@@ -1,10 +1,11 @@
 {% extends "base.html" %}{% block body %}
 <div class="card"><h2>Add material</h2><form method="post" class="grid"><input type="hidden" name="csrf_token" value="{{ csrf_value }}"><input type="hidden" name="action" value="add">
 <label>Name<input name="name" required></label><label>Buy price / kg<input name="buy" type="number" step="any" value="0"></label>
-<label>Sell price / kg<input name="sell" type="number" step="any" value="0"></label><button class="primary">Add</button></form></div>
+<label>Sell price / kg<input name="sell" type="number" step="any" value="0"></label><label>Low-stock alert below (kg)<input name="min_stock" type="number" step="any" min="0" value="0"></label><button class="primary">Add</button></form></div>
 <div class="card"><h2>Materials</h2>{% for m in mats %}
 <form method="post" class="grid row"><input type="hidden" name="csrf_token" value="{{ csrf_value }}"><input type="hidden" name="id" value="{{ m.id }}">
 <input name="name" value="{{ m.name }}"><input name="buy" type="number" step="any" value="{{ m.buy_price }}">
 <input name="sell" type="number" step="any" value="{{ m.sell_price }}">
+<input name="min_stock" aria-label="Low-stock alert threshold kg" title="Low-stock alert below (kg)" type="number" min="0" step="any" value="{{ m.min_stock }}">
 <span><button name="action" value="save" class="primary">Save</button> <button name="action" value="delete" class="danger">Delete</button></span></form>{% endfor %}
-<p class="muted">Fields: name, buy price, sell price. A material with stock or history cannot be deleted; rename it instead.</p></div>{% endblock %}
+<p class="muted">Fields: name, buy price, sell price, alert threshold. A material with stock or history cannot be deleted; rename it instead.</p></div>{% endblock %}

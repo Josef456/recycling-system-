@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<div class="page-heading"><div><p class="eyebrow">ADMINISTRATION</p><h2>Users, backups & activity</h2></div><a class="button secondary" href="{{ url_for('account') }}">Change my password</a></div>
+<div class="card"><h2>Add staff or administrator</h2><form method="post" class="grid">
+<input type="hidden" name="csrf_token" value="{{ csrf_value }}"><input type="hidden" name="action" value="create">
+<label>Username<input name="username" minlength="3" maxlength="50" required></label><label>Temporary password<input name="password" type="password" minlength="8" required></label>
+<label>Role<select name="role"><option value="staff">Staff</option><option value="admin">Administrator</option></select></label><button class="primary">Add user</button></form></div>
+<div class="card"><h2>Accounts</h2><div class="scroll"><table><thead><tr><th>Username</th><th>Role</th><th>Status</th><th>Created</th><th>Change role</th><th>Reset password</th><th>Access</th></tr></thead><tbody>
+{% for user in users %}<tr><td>{{ user.username }}</td><td>{{ user.role }}</td><td>{{ 'Active' if user.active else 'Disabled' }}</td><td>{{ user.created_at }}</td>
+<td><form class="inline-form" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_value }}"><input type="hidden" name="user_id" value="{{ user.id }}"><select name="role"><option value="staff" {{ 'selected' if user.role == 'staff' }}>Staff</option><option value="admin" {{ 'selected' if user.role == 'admin' }}>Administrator</option></select><button name="action" value="role" class="secondary small-button">Save</button></form></td>
+<td><form class="inline-form" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_value }}"><input type="hidden" name="user_id" value="{{ user.id }}"><input name="password" type="password" minlength="8" placeholder="New password" required><button name="action" value="reset" class="secondary small-button">Reset</button></form></td>
+<td><form method="post" data-confirm="Change this account's access?"><input type="hidden" name="csrf_token" value="{{ csrf_value }}"><input type="hidden" name="user_id" value="{{ user.id }}"><button name="action" value="toggle" class="{{ 'danger' if user.active else 'primary' }} small-button">{{ 'Disable' if user.active else 'Enable' }}</button></form></td></tr>{% endfor %}
+</tbody></table></div></div>
+<div class="card"><h2>Database backup</h2><p class="muted">Backups include accounts and inventory records. Store downloaded files securely.</p><div class="backup-actions"><a class="button primary" href="{{ url_for('backup_download') }}">Download backup</a>
+<form method="post" action="{{ url_for('backup_restore') }}" enctype="multipart/form-data" data-confirm="Restore this backup? It replaces the current database."><input type="hidden" name="csrf_token" value="{{ csrf_value }}"><label>SQLite backup<input type="file" name="backup" accept=".sqlite,.sqlite3,.db" required></label><button class="danger">Restore database</button></form></div></div>
+<div class="card"><h2>Activity history</h2><div class="scroll"><table><thead><tr><th>Date/time</th><th>User</th><th>Action</th><th>Record</th><th>Details</th></tr></thead><tbody>{% for event in activity %}
+<tr><td>{{ event.date }}</td><td>{{ event.username }}</td><td>{{ event.action }}</td><td>{{ event.entity_type }} {{ event.entity_id or '' }}</td><td>{{ event.details }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No activity logged yet.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

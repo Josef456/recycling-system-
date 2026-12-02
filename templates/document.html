@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ title }} {{ reference }}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body class="document-body">
+<main class="document"><header class="document-header"><div><div class="brand-mark">♻</div><h1>Recycling Inventory</h1></div><button class="primary no-print" type="button" onclick="window.print()">Print / Save PDF</button></header>
+<h2>{{ title }}</h2><div class="document-meta"><span><small>Reference</small><strong>{{ reference }}</strong></span><span><small>Date</small><strong>{{ date }}</strong></span></div>
+<p><small>{{ party_label }}</small><br><strong>{{ party }}</strong></p>
+<table><thead><tr><th>Description</th><th>Details</th><th>Total</th></tr></thead><tbody><tr><td>{{ material }}</td><td>{{ detail }}</td><td>{{ currency }} {{ amount }}</td></tr></tbody></table>
+<div class="document-total">Total: {{ currency }} {{ amount }}</div><p class="muted">Generated from the Recycling Inventory System.</p></main>
+<script>window.addEventListener('load',function(){if(new URLSearchParams(location.search).has('print'))window.print();});</script></body></html>

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<div class="page-heading"><div><p class="eyebrow">ANALYTICS</p><h2>{{ title }}</h2></div></div>
+<div class="card"><form method="get" class="grid"><label>From<input type="date" name="start" value="{{ start }}"></label><label>Through<input type="date" name="end" value="{{ end }}"></label><button class="primary">Apply dates</button><a class="button secondary" href="{{ url_for('profit') }}">Clear</a></form></div>
+<div class="card"><div class="scroll"><table><thead><tr><th>Material</th><th>Kg sold</th><th>Revenue</th><th>Cost of goods</th><th>Loss kg</th><th>Loss value</th><th>Net profit</th><th>Per kg</th><th>Margin</th></tr></thead><tbody>
+{% for row in rows %}<tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>{% else %}<tr><td colspan="9" class="muted">No material history yet.</td></tr>{% endfor %}
+</tbody></table></div><p class="muted">Net profit = revenue - cost of goods sold - recorded losses. All figures exclude voided transactions.</p></div>
+{% endblock %}

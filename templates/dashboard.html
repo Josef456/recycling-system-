@@ -1,3 +1,4 @@
 {% extends "base.html" %}{% block body %}
+<div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h2>Operations dashboard</h2></div><div class="quick-actions"><a class="button primary" href="{{ url_for('intake') }}">＋ Record intake</a><a class="button secondary" href="{{ url_for('sales') }}">＋ Record sale</a></div></div>
 <div class="cards">{% for l, v in cards %}<div class="card kpi"><span>{{ l }}</span><b>{{ v }}</b></div>{% endfor %}</div>
 {% include "_tables.html" %}{% endblock %}
